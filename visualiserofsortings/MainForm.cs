@@ -1,0 +1,155 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Drawing.Design;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace visualiserofsortings
+{
+
+    public partial class MainForm : Form
+    {
+        public MainForm()
+        {
+            InitializeComponent();
+            
+            typeof(Panel).InvokeMember("DoubleBuffered",
+                System.Reflection.BindingFlags.SetProperty |
+                System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic,
+                null, panel1, new object[] { true });
+
+            generatedArray();
+        }
+        int[] numbers;
+
+        const int step = 2;
+        const int collumnsWidth = 3;
+
+        int colorI = -1;
+        int colorJ = -1;
+
+        private void generatedArray()
+        {
+            int count = panel1.Width / (collumnsWidth + step);
+            numbers = new int[count];
+
+            for (int i = 0; i < count; i++)
+            {
+                numbers[i] = (int)((double)(i + 1) / count * (panel1.Height - 10));
+            }
+            for (int i = count - 1; i > 0; i--)
+            {
+                int j = Random.Shared.Next(i + 1);
+                (numbers[i], numbers[j]) = (numbers[j], numbers[i]);
+            }
+            panel1.Invalidate();
+        }
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private async Task quickSort(int[] arr, int left, int right)
+        {
+            if (left >= right) return;
+
+            int i = left;
+            int j = right;
+            int pivot = arr[(left + right) / 2];
+
+            while (i <= j)
+            {
+                while (arr[i] < pivot)
+                {
+                    colorI = i;
+                    panel1.Invalidate();
+                    i++;
+                }
+
+                while (arr[j] > pivot)
+                {
+                    colorI = j; 
+                    panel1.Invalidate();
+                    panel1.Invalidate();
+                    j--;
+                }
+
+                if (i <= j)
+                {
+                    colorI = i;
+                    colorJ = j;
+
+                    int temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                    panel1.Invalidate();
+                    await Task.Delay(3);
+                    i++;
+                    j--;
+                }
+            }
+            colorI = -1;
+            colorJ = -1;
+            panel1.Invalidate();
+
+            if (left < j)
+            {
+                await quickSort(arr, left, j);
+            }
+            if (i < right)
+            {
+                await quickSort(arr, i, right);
+            }
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+            using var brush = new SolidBrush(Color.LightSteelBlue);
+            using var redBrush = new SolidBrush(Color.Red);
+            int width = panel1.Width / numbers.Length;
+            int drawCollumns;
+            if(width > 2)
+            {
+                drawCollumns = width - 1;
+            }
+            else
+            {
+                drawCollumns = width;
+            }
+            for (int i = 0; i < numbers.Length; i++)
+            {
+                
+                Brush currentBrush = brush;    
+                if(i == colorI || i == colorJ)
+                {
+                    currentBrush = redBrush;
+                }
+                int collumnHeight = numbers[i];
+                float x = i * width;
+                int y = panel1.Height - collumnHeight;
+                
+                e.Graphics.FillRectangle(currentBrush, x, y, drawCollumns, collumnHeight);
+            }
+        }
+
+
+        private async void button1_Click(object sender, EventArgs e)
+        {
+
+            await quickSort(numbers, 0, numbers.Length-1);
+            panel1.Invalidate();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            generatedArray();
+        }
+    }
+}
+
