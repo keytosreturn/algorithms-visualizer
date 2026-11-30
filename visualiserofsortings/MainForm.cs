@@ -14,6 +14,7 @@ namespace visualiserofsortings
 
     public partial class MainForm : Form
     {
+        
         public MainForm()
         {
             InitializeComponent();
@@ -34,8 +35,10 @@ namespace visualiserofsortings
 
             generatedArray();
         }
-        int[] numbers;
+        
+        private CancellationTokenSource cts;
 
+        int[] numbers;
         const int step = 2;
         const int collumnsWidth = 3;
 
@@ -63,8 +66,9 @@ namespace visualiserofsortings
 
         }
 
-        private async Task quickSort(int[] arr, int left, int right)
+        private async Task quickSort(int[] arr, int left, int right, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             if (left >= right) return;
 
             int i = left;
@@ -108,11 +112,11 @@ namespace visualiserofsortings
 
             if (left < j)
             {
-                await quickSort(arr, left, j);
+                await quickSort(arr, left, j, token );
             }
             if (i < right)
             {
-                await quickSort(arr, i, right);
+                await quickSort(arr, i, right,token);
             }
         }
 
@@ -149,14 +153,30 @@ namespace visualiserofsortings
 
         private async void button1_Click(object sender, EventArgs e)
         {
+            cts?.Cancel();
+            cts = new CancellationTokenSource();
+            buttons.Enabled = false;
+            try
+            {
+                await quickSort(numbers, 0, numbers.Length - 1, cts.Token);
+            }
+            catch (OperationCanceledException)
+            {
 
-            await quickSort(numbers, 0, numbers.Length-1);
+            }
+            finally
+            {
+
+                buttons.Enabled = true;
+            }
             panel1.Invalidate();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
+            cts?.Cancel();
             generatedArray();
+            
         }
     }
 }
