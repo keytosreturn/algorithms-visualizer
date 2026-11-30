@@ -28,8 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             panel1 = new Panel();
-            button1 = new Button();
+            buttons = new Button();
             button2 = new Button();
             SuspendLayout();
             // 
@@ -44,13 +45,13 @@
             // 
             // button1
             // 
-            button1.Location = new Point(1001, 949);
-            button1.Name = "button1";
-            button1.Size = new Size(123, 80);
-            button1.TabIndex = 1;
-            button1.Text = "Start sorting";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            buttons.Location = new Point(1001, 949);
+            buttons.Name = "button1";
+            buttons.Size = new Size(123, 80);
+            buttons.TabIndex = 1;
+            buttons.Text = "Start sorting";
+            buttons.UseVisualStyleBackColor = true;
+            buttons.Click += button1_Click;
             // 
             // button2
             // 
@@ -66,14 +67,15 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaptionText;
+            BackColor = Color.Black;
             ClientSize = new Size(1904, 1041);
             Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(buttons);
             Controls.Add(panel1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(4, 3, 4, 3);
             Name = "MainForm";
-            Text = "Form1";
+            Text = "algorithms-visualizer";
             Load += Form1_Load;
             ResumeLayout(false);
 
@@ -82,7 +84,7 @@
         #endregion
 
         private System.Windows.Forms.Panel panel1;
-        private Button button1;
+        private Button buttons;
         private Button button2;
     }
 }

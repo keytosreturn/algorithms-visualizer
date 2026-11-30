@@ -17,7 +17,15 @@ namespace visualiserofsortings
         public MainForm()
         {
             InitializeComponent();
-            
+            this.BackColor = Color.FromArgb(22, 22, 30);
+            foreach (var buttons in this.Controls.OfType<Button>())
+            {
+                buttons.BackColor = Color.FromArgb(180, 190, 254);
+                buttons.ForeColor = Color.FromArgb(17, 17, 27);
+                buttons.FlatStyle = FlatStyle.Flat;
+                buttons.FlatAppearance.BorderSize = 0;
+            }
+
             typeof(Panel).InvokeMember("DoubleBuffered",
                 System.Reflection.BindingFlags.SetProperty |
                 System.Reflection.BindingFlags.Instance |
@@ -110,8 +118,8 @@ namespace visualiserofsortings
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            using var brush = new SolidBrush(Color.LightSteelBlue);
-            using var redBrush = new SolidBrush(Color.Red);
+            using var brush = new SolidBrush(Color.FromArgb(180, 190, 254));
+            using var redBrush = new SolidBrush(Color.FromArgb(243, 139, 168));
             int width = panel1.Width / numbers.Length;
             int drawCollumns;
             if(width > 2)
