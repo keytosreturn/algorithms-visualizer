@@ -26,10 +26,10 @@ namespace visualiserofsortings
             System.Reflection.BindingFlags.Instance |
             System.Reflection.BindingFlags.NonPublic,
             null, panel1, new object[] { true });
-            label1.ForeColor = Color.FromArgb(17 , 17 , 27);
-            label1.BackColor = Color.FromArgb(180,190,254);
+            label1.ForeColor = Color.FromArgb(17, 17, 27);
+            label1.BackColor = Color.FromArgb(180, 190, 254);
             label1.FlatStyle = FlatStyle.Flat;
-            
+
             generatedArray();
 
         }
@@ -40,7 +40,6 @@ namespace visualiserofsortings
         const int collumnsWidth = 3;
 
         int colorMid = -1;
-
         private void generatedArray()
         {
             int count = panel1.Width / (collumnsWidth + step);
@@ -55,37 +54,43 @@ namespace visualiserofsortings
 
         private async Task binarySearch(int[] arr, int target, CancellationToken token)
         {
-            token.ThrowIfCancellationRequested();
-            int low = 0;
-            int high = arr.Length - 1;
 
-            while (low <= high)
+            int left = 0;
+            int right = arr.Length - 1;
+            try
             {
-                int mid = low + (high - low) / 2;
+                while (left <= right)
+                {
+                    token.ThrowIfCancellationRequested();
+                    int mid = left + (right - left) / 2;
 
-                colorMid = mid;
-                if (arr[mid] == target)
-                {
-                    MessageBox.Show("Найденное число = " + mid);
-                    break;
-                }
-                else if (arr[mid] < target)
-                {
-                    low = mid + 1;
-                }
-                else if (arr[mid] > target)
-                {
-                    high = mid - 1;
-                }
-                else
-                {
-                    MessageBox.Show("Число не найдено");
-                }
-            } 
-            
+                    colorMid = mid;
+                    panel1.Invalidate();
+                    await Task.Delay(900);
+                    if (arr[mid] == target)
+                    {
+                        MessageBox.Show("Найденное число = " + arr[mid]);
+                    }
+                    if (arr[mid] < target)
+                    {
+                        left = mid + 1;
+                    }
+                    else
+                    {
+                        right = mid - 1;
+                    }
+                    if(target > arr.Length)
+                    {
+                        MessageBox.Show("Число находится вне границ массива, введите число от 1 до " + arr.Length);
+                        break;
+                    }
 
+                }
+            }
+            catch (OperationCanceledException ex) {
+                
+            }
         }
-
         private void BinarySearch_Load(object sender, EventArgs e)
         {
 
@@ -97,10 +102,15 @@ namespace visualiserofsortings
             cts = new CancellationTokenSource();
             try
             {
-                if (int.TryParse(textBox1.Text, out int target))
+                if (int.TryParse(textBox1.Text, out int target) && textBox1.Text != null)
                 {
                     await binarySearch(numbers, target, cts.Token);
                 }
+                else
+                {
+                    MessageBox.Show("Введите число");
+                }
+
             }
             catch (OperationCanceledException)
             {
@@ -134,19 +144,24 @@ namespace visualiserofsortings
                 {
                     currentBrush = redBrush;
                 }
-                    int collumnHeight = numbers[i];
-                    float x = i * width;
-                    int y = panel1.Height - collumnHeight;
+                int collumnHeight = numbers[i];
+                float x = i * width;
+                int y = panel1.Height - collumnHeight;
 
-                    e.Graphics.FillRectangle(currentBrush, x, y, drawCollumns, collumnHeight);
+                e.Graphics.FillRectangle(currentBrush, x, y, drawCollumns, collumnHeight);
 
-                }
             }
-        
+        }
+
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            cts?.Cancel();
         }
     }
 }

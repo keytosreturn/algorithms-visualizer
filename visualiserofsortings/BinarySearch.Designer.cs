@@ -32,6 +32,7 @@
             panel1 = new Panel();
             textBox1 = new TextBox();
             label1 = new Label();
+            button2 = new Button();
             SuspendLayout();
             // 
             // button1
@@ -69,11 +70,22 @@
             label1.TabIndex = 4;
             label1.Text = "Введите число для поиска";
             // 
+            // button2
+            // 
+            button2.Location = new Point(664, 938);
+            button2.Name = "button2";
+            button2.Size = new Size(129, 41);
+            button2.TabIndex = 5;
+            button2.Text = "Стоп";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
             // BinarySearch
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1921, 1020);
+            Controls.Add(button2);
             Controls.Add(label1);
             Controls.Add(textBox1);
             Controls.Add(panel1);
@@ -92,5 +104,6 @@
         private Panel panel1;
         private TextBox textBox1;
         private Label label1;
+        private Button button2;
     }
 }
