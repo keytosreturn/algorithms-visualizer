@@ -14,7 +14,7 @@ namespace visualiserofsortings
 
     public partial class QuickSort : Form
     {
-        
+
         public QuickSort()
         {
             InitializeComponent();
@@ -35,7 +35,7 @@ namespace visualiserofsortings
 
             generatedArray();
         }
-        
+
         private CancellationTokenSource cts;
 
         int[] numbers;
@@ -87,7 +87,7 @@ namespace visualiserofsortings
 
                 while (arr[j] > pivot)
                 {
-                    colorI = j; 
+                    colorI = j;
                     panel1.Invalidate();
                     j--;
                 }
@@ -111,12 +111,12 @@ namespace visualiserofsortings
             panel1.Invalidate();
 
             if (left < j)
-            { 
-                await quickSort(arr, left, j, token );
+            {
+                await quickSort(arr, left, j, token);
             }
             if (i < right)
             {
-                await quickSort(arr, i, right,token);
+                await quickSort(arr, i, right, token);
             }
         }
 
@@ -126,7 +126,7 @@ namespace visualiserofsortings
             using var redBrush = new SolidBrush(Color.FromArgb(243, 139, 168));
             int width = panel1.Width / numbers.Length;
             int drawCollumns;
-            if(width > 2)
+            if (width > 2)
             {
                 drawCollumns = width - 1;
             }
@@ -136,16 +136,16 @@ namespace visualiserofsortings
             }
             for (int i = 0; i < numbers.Length; i++)
             {
-                
-                Brush currentBrush = brush;    
-                if(i == colorI || i == colorJ)
+
+                Brush currentBrush = brush;
+                if (i == colorI || i == colorJ)
                 {
                     currentBrush = redBrush;
                 }
                 int collumnHeight = numbers[i];
                 float x = i * width;
                 int y = panel1.Height - collumnHeight;
-                
+
                 e.Graphics.FillRectangle(currentBrush, x, y, drawCollumns, collumnHeight);
             }
         }
@@ -176,7 +176,12 @@ namespace visualiserofsortings
         {
             cts?.Cancel();
             generatedArray();
-            
+
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            cts?.Cancel();
         }
     }
 }

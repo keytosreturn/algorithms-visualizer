@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BinarySearch));
             button1 = new Button();
             panel1 = new Panel();
             textBox1 = new TextBox();
@@ -37,11 +38,11 @@
             // 
             // button1
             // 
-            button1.Location = new Point(824, 938);
+            button1.Location = new Point(827, 931);
             button1.Name = "button1";
-            button1.Size = new Size(129, 41);
+            button1.Size = new Size(150, 70);
             button1.TabIndex = 0;
-            button1.Text = "Найти";
+            button1.Text = "Find";
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
@@ -49,7 +50,7 @@
             // 
             panel1.Location = new Point(12, 29);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1897, 891);
+            panel1.Size = new Size(1680, 879);
             panel1.TabIndex = 2;
             panel1.Paint += panel1_Paint;
             // 
@@ -66,17 +67,17 @@
             label1.AutoSize = true;
             label1.Location = new Point(1018, 941);
             label1.Name = "label1";
-            label1.Size = new Size(151, 15);
+            label1.Size = new Size(139, 15);
             label1.TabIndex = 4;
-            label1.Text = "Введите число для поиска";
+            label1.Text = "Enter a number to search";
             // 
             // button2
             // 
-            button2.Location = new Point(664, 938);
+            button2.Location = new Point(635, 931);
             button2.Name = "button2";
-            button2.Size = new Size(129, 41);
+            button2.Size = new Size(150, 70);
             button2.TabIndex = 5;
-            button2.Text = "Стоп";
+            button2.Text = "Stop";
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
@@ -84,12 +85,13 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1921, 1020);
+            ClientSize = new Size(1704, 1041);
             Controls.Add(button2);
             Controls.Add(label1);
             Controls.Add(textBox1);
             Controls.Add(panel1);
             Controls.Add(button1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "BinarySearch";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "BinarySearch";

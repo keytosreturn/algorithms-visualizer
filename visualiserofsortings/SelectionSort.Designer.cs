@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SelectionSort));
             button1 = new Button();
             button2 = new Button();
             button3 = new Button();
@@ -36,9 +37,9 @@
             // 
             // button1
             // 
-            button1.Location = new Point(880, 773);
+            button1.Location = new Point(960, 943);
             button1.Name = "button1";
-            button1.Size = new Size(92, 94);
+            button1.Size = new Size(150, 70);
             button1.TabIndex = 0;
             button1.Text = "Start";
             button1.UseVisualStyleBackColor = true;
@@ -46,9 +47,9 @@
             // 
             // button2
             // 
-            button2.Location = new Point(765, 773);
+            button2.Location = new Point(790, 943);
             button2.Name = "button2";
-            button2.Size = new Size(92, 94);
+            button2.Size = new Size(150, 70);
             button2.TabIndex = 1;
             button2.Text = "Regenerate an array";
             button2.UseVisualStyleBackColor = true;
@@ -56,9 +57,9 @@
             // 
             // button3
             // 
-            button3.Location = new Point(658, 773);
+            button3.Location = new Point(618, 943);
             button3.Name = "button3";
-            button3.Size = new Size(92, 94);
+            button3.Size = new Size(150, 70);
             button3.TabIndex = 2;
             button3.Text = "Stop";
             button3.UseVisualStyleBackColor = true;
@@ -68,7 +69,7 @@
             // 
             panel1.Location = new Point(12, 29);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1673, 727);
+            panel1.Size = new Size(1679, 893);
             panel1.TabIndex = 3;
             panel1.Paint += panel1_Paint;
             // 
@@ -76,12 +77,14 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1697, 886);
+            ClientSize = new Size(1704, 1041);
             Controls.Add(panel1);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "SelectionSort";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "SelectionSort";
             Load += Form1_Load;
             ResumeLayout(false);
