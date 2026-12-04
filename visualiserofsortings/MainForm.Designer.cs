@@ -30,6 +30,7 @@
         {
             button1 = new Button();
             button2 = new Button();
+            button3 = new Button();
             SuspendLayout();
             // 
             // button1
@@ -52,14 +53,25 @@
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
-            // Menu
+            // button3
+            // 
+            button3.Location = new Point(199, 180);
+            button3.Name = "button3";
+            button3.Size = new Size(93, 37);
+            button3.TabIndex = 2;
+            button3.Text = "button3";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
+            // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(521, 488);
+            Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
-            Name = "Menu";
+            Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Menu";
             ResumeLayout(false);
@@ -69,5 +81,6 @@
 
         private Button button1;
         private Button button2;
+        private Button button3;
     }
 }

@@ -89,7 +89,6 @@ namespace visualiserofsortings
                 {
                     colorI = j; 
                     panel1.Invalidate();
-                    panel1.Invalidate();
                     j--;
                 }
 
@@ -112,7 +111,7 @@ namespace visualiserofsortings
             panel1.Invalidate();
 
             if (left < j)
-            {
+            { 
                 await quickSort(arr, left, j, token );
             }
             if (i < right)

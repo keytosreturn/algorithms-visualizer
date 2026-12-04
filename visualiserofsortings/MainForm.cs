@@ -23,7 +23,8 @@ namespace visualiserofsortings
             }
             button1.Text = "QuickSort";
             button2.Text = "BinarySearch";
-            
+            button3.Text = "SelectionSort";
+
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -31,12 +32,18 @@ namespace visualiserofsortings
             Form quickSorting = new QuickSort();
             quickSorting.ShowDialog();
         }
-      
+
 
         private void button2_Click(object sender, EventArgs e)
         {
             Form binarySearch = new BinarySearch();
             binarySearch.ShowDialog();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Form selectionSort = new SelectionSort();
+            selectionSort.ShowDialog();
         }
     }
 }
