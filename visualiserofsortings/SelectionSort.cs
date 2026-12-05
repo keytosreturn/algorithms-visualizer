@@ -145,7 +145,7 @@ namespace visualiserofsortings
             button1.Enabled = false;
             try
             {
-                await selectionSort(numbers,cts.Token);
+                await selectionSort(numbers, cts.Token);
             }
             catch (OperationCanceledException)
             {

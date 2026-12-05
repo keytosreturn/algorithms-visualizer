@@ -25,6 +25,7 @@ namespace visualiserofsortings
             button2.Text = "BinarySearch";
             button3.Text = "SelectionSort";
             button4.Text = "InsertionSort";
+            button5.Text = "BubbleSort";
 
         }
 
@@ -51,6 +52,17 @@ namespace visualiserofsortings
         {
             Form insertionSort = new InsertionSort();
             insertionSort.ShowDialog();
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            Form bubbleSort = new BubbleSort();
+            bubbleSort.ShowDialog();
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
