@@ -70,9 +70,9 @@ namespace visualiserofsortings
                         (arr[j], arr[j + 1]) = (arr[j + 1], arr[j]);
                         colorj = j+1;
                         colorJ = j;
-                        await Task.Delay(5);
+                        await Task.Delay(1);
                         panel1.Invalidate();
-                        swapped = true;              
+                        swapped = true;               
                     }
                 }
                 if (!swapped)
