@@ -1,8 +1,11 @@
-﻿using System;
+﻿using NAudio.Wave;
+using NAudio.Wave.SampleProviders;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Windows.Forms;
 
@@ -29,7 +32,8 @@ namespace visualiserofsortings
             label1.ForeColor = Color.FromArgb(17, 17, 27);
             label1.BackColor = Color.FromArgb(180, 190, 254);
             label1.FlatStyle = FlatStyle.Flat;
-
+            MessageBox.Show("Если не работает звук, то при закрытии формы, нажмите No и попробуйте снова");
+            InitSound();
             generatedArray();
 
         }
@@ -40,6 +44,74 @@ namespace visualiserofsortings
         const int collumnsWidth = 3;
 
         int colorMid = -1;
+        private const double MinFreq = 200.0;
+        private const double MaxFreq = 1200.0;
+        private const double Volume = 0.01;
+        private const int StepDelayMs = 20;
+
+        private WaveOutEvent? waveOut;
+        private SignalGenerator? signal;
+        private void InitSound()
+        {
+            signal = new SignalGenerator
+            {
+                Type = SignalGeneratorType.Triangle,
+                Frequency = MinFreq,
+                Gain = 0.0
+            };
+
+            waveOut = new WaveOutEvent();
+            waveOut.Init(signal);
+            waveOut.Play();
+        }
+
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (waveOut != null)
+            {
+                waveOut.Stop();
+                waveOut.Dispose();
+            }
+            if(signal == null)
+            {
+                var result = MessageBox.Show(
+            "Вы уверены, что хотите закрыть окно?",
+            "Подтверждение выхода",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question
+            );
+                if (result == DialogResult.No)
+                {
+                    e.Cancel = true;
+                    cts?.Cancel();
+                    InitSound(); 
+                    Mute();
+                    return;
+                }
+                
+            }
+            Mute();
+            base.OnFormClosing(e);
+        }
+
+        private void PlayValueTone(int value, int min, int max)
+        {
+            if (signal == null || max == min)
+                return;
+
+            double normalized = (double)(value - min) / (max - min);
+            signal.Frequency = MinFreq + normalized * (MaxFreq - MinFreq);
+            signal.Gain = Volume;
+        }
+
+        private void Mute()
+        {
+            if (signal != null)
+            {
+                signal.Gain = 0.0;
+            }
+        }
         private void generatedArray()
         {
             int count = panel1.Width / (collumnsWidth + step);
@@ -54,7 +126,8 @@ namespace visualiserofsortings
 
         private async Task binarySearch(int[] arr, int target, CancellationToken token)
         {
-
+            int minValue = arr.Min();
+            int maxValue = arr.Max();
             int left = 0;
             int right = arr.Length - 1;
             try
@@ -65,18 +138,19 @@ namespace visualiserofsortings
                     int mid = left + (right - left) / 2;
 
                     colorMid = mid;
-                    panel1.Invalidate();
-                    await Task.Delay(900);
+
                     if (arr[mid] == target)
                     {
                         MessageBox.Show("Найденное число = " + arr[mid]);
                     }
                     if (arr[mid] < target)
                     {
+                        PlayValueTone(arr[mid], minValue, maxValue);
                         left = mid + 1;
                     }
                     else
                     {
+                        PlayValueTone(arr[mid], minValue, maxValue);
                         right = mid - 1;
                     }
                     if(target > arr.Length)
@@ -84,7 +158,8 @@ namespace visualiserofsortings
                         MessageBox.Show("Число находится вне границ массива, введите число от 1 до " + arr.Length);
                         break;
                     }
-
+                    panel1.Invalidate();
+                    await Task.Delay(900);
                 }
             }
             catch (OperationCanceledException ex) {

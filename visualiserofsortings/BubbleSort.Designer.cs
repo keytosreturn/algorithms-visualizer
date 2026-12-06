@@ -84,6 +84,7 @@
             Name = "BubbleSort";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "BubbleSort";
+            Load += BubbleSort_Load;
             ResumeLayout(false);
         }
 

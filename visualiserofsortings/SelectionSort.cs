@@ -42,24 +42,10 @@ namespace visualiserofsortings
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
+            waveOut.Stop();
+            waveOut.Dispose();
 
-            var result = MessageBox.Show(
-        "Вы уверены, что хотите закрыть окно?",
-        "Подтверждение выхода",
-        MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question
-            );
-
-            if (result == DialogResult.No)
-            {
-                e.Cancel = true;
-                return;
-            }
-
-            cts?.Cancel();
             Mute();
-            waveOut?.Stop();
-            waveOut?.Dispose();
             base.OnFormClosing(e);
         }
         private const double MinFreq = 200.0;
@@ -98,8 +84,11 @@ namespace visualiserofsortings
         private void Mute()
         {
             if (signal != null)
+            {
                 signal.Gain = 0.0;
+            }
         }
+
 
         private CancellationTokenSource cts;
 
@@ -140,10 +129,9 @@ namespace visualiserofsortings
 
                 for (int j = i + 1; j < arr.Length; j++)
                 {
-
+                    PlayValueTone(arr[i], minValue, maxValue);
                     if (arr[j] < arr[minIndex])
                     {
-
                         PlayValueTone(arr[j], minValue, maxValue);
                         minIndex = j;
                         colorI = i;
@@ -169,6 +157,7 @@ namespace visualiserofsortings
         {
             using var brush = new SolidBrush(Color.FromArgb(180, 190, 254));
             using var redBrush = new SolidBrush(Color.FromArgb(243, 139, 168));
+            using var yellowBrush = new SolidBrush(Color.FromArgb(255, 204, 153));
             int width = panel1.Width / numbers.Length;
             int drawCollumns;
             if (width > 2)
@@ -183,10 +172,15 @@ namespace visualiserofsortings
             {
 
                 Brush currentBrush = brush;
-                if (i == colorI || i == colorJ)
+                if (i == colorI)
                 {
                     currentBrush = redBrush;
                 }
+                if (i == colorJ)
+                {
+                    currentBrush = yellowBrush;
+                }
+
                 int collumnHeight = numbers[i];
                 float x = i * width;
                 int y = panel1.Height - collumnHeight;

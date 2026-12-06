@@ -1,4 +1,6 @@
-﻿using System;
+﻿using NAudio.Wave;
+using NAudio.Wave.SampleProviders;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -33,8 +35,13 @@ namespace visualiserofsortings
                 System.Reflection.BindingFlags.NonPublic,
                 null, panel1, new object[] { true });
 
+            InitSound();
             generatedArray();
         }
+
+      
+
+
 
         private CancellationTokenSource cts;
 
@@ -45,6 +52,54 @@ namespace visualiserofsortings
         int colorI = -1;
         int colorJ = -1;
 
+        private const double MinFreq = 200.0;
+        private const double MaxFreq = 1200.0;
+        private const double Volume = 0.01;
+        private const int StepDelayMs = 20;
+
+        private WaveOutEvent? waveOut;
+        private SignalGenerator? signal;
+        private void InitSound()
+        {
+            signal = new SignalGenerator
+            {
+                Type = SignalGeneratorType.Triangle,
+                Frequency = MinFreq,
+                Gain = 0.0
+            };
+
+            waveOut = new WaveOutEvent();
+            waveOut.Init(signal);
+            waveOut.Play();
+        }
+
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            waveOut.Stop();
+            waveOut.Dispose();
+
+            Mute();
+            base.OnFormClosing(e);
+        }
+
+        private void PlayValueTone(int value, int min, int max)
+        {
+            if (signal == null || max == min)
+                return;
+
+            double normalized = (double)(value - min) / (max - min);
+            signal.Frequency = MinFreq + normalized * (MaxFreq - MinFreq);
+            signal.Gain = Volume;
+        }
+
+        private void Mute()
+        {
+            if (signal != null)
+            {
+                signal.Gain = 0.0;
+            }
+        }
         private void generatedArray()
         {
             int count = panel1.Width / (collumnsWidth + step);
@@ -61,6 +116,7 @@ namespace visualiserofsortings
             }
             panel1.Invalidate();
         }
+
         private void Form1_Load(object sender, EventArgs e)
         {
 
@@ -76,10 +132,17 @@ namespace visualiserofsortings
             int j = right;
             int pivot = arr[(left + right) / 2];
 
+
+            int minValue = arr.Min();
+            int maxValue = arr.Max();
+
+
             while (i <= j)
             {
+
                 while (arr[i] < pivot)
                 {
+                    PlayValueTone(arr[i], minValue, maxValue);
                     colorI = i;
                     panel1.Invalidate();
                     i++;
@@ -87,6 +150,7 @@ namespace visualiserofsortings
 
                 while (arr[j] > pivot)
                 {
+                    PlayValueTone(arr[j], minValue, maxValue);
                     colorI = j;
                     panel1.Invalidate();
                     j--;
@@ -118,12 +182,14 @@ namespace visualiserofsortings
             {
                 await quickSort(arr, i, right, token);
             }
+            Mute();
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
             using var brush = new SolidBrush(Color.FromArgb(180, 190, 254));
             using var redBrush = new SolidBrush(Color.FromArgb(243, 139, 168));
+            using var yellowBrush = new SolidBrush(Color.FromArgb(255, 204, 153));
             int width = panel1.Width / numbers.Length;
             int drawCollumns;
             if (width > 2)
@@ -138,9 +204,13 @@ namespace visualiserofsortings
             {
 
                 Brush currentBrush = brush;
-                if (i == colorI || i == colorJ)
+                if (i == colorI)
                 {
                     currentBrush = redBrush;
+                }
+                if (i == colorJ)
+                {
+                    currentBrush = yellowBrush;
                 }
                 int collumnHeight = numbers[i];
                 float x = i * width;

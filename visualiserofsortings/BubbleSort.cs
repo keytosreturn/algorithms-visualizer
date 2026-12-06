@@ -60,7 +60,7 @@ namespace visualiserofsortings
         private async Task bubbleSort(int[] arr, CancellationToken token)
         {
             for (int i = 0; i < arr.Length - 1; i++)
-            {      
+            {
                 token.ThrowIfCancellationRequested();
                 bool swapped = false;
                 for (int j = 0; j < arr.Length - 1 - i; j++)
@@ -68,15 +68,15 @@ namespace visualiserofsortings
                     if (arr[j] > arr[j + 1])
                     {
                         (arr[j], arr[j + 1]) = (arr[j + 1], arr[j]);
-                        colorj = j+1;
+                        colorj = j + 1;
                         colorJ = j;
                         await Task.Delay(1);
                         panel1.Invalidate();
-                        swapped = true;               
+                        swapped = true;
                     }
                 }
                 if (!swapped)
-                break;    
+                    break;
             }
         }
 
@@ -121,11 +121,11 @@ namespace visualiserofsortings
             {
 
                 Brush currentBrush = brush;
-                if (i == colorj )
+                if (i == colorj)
                 {
                     currentBrush = redBrush;
                 }
-                if(i == colorJ)
+                if (i == colorJ)
                 {
                     currentBrush = yellowBrush;
                 }
@@ -146,6 +146,11 @@ namespace visualiserofsortings
         private void button3_Click(object sender, EventArgs e)
         {
             cts?.Cancel();
+        }
+
+        private void BubbleSort_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

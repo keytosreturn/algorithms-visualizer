@@ -1,8 +1,11 @@
-﻿using System;
+﻿using NAudio.Wave;
+using NAudio.Wave.SampleProviders;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Text;
 using System.Windows.Forms;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -29,7 +32,7 @@ namespace visualiserofsortings
                 System.Reflection.BindingFlags.Instance |
                 System.Reflection.BindingFlags.NonPublic,
                 null, panel1, new object[] { true });
-
+            InitSound();
             generatedArray();
         }
         int[] numbers;
@@ -38,14 +41,61 @@ namespace visualiserofsortings
 
         int colorI = -1;
         int colorJ = -1;
+        private const double MinFreq = 200.0;
+        private const double MaxFreq = 1200.0;
+        private const double Volume = 0.01;
+        private const int StepDelayMs = 20;
 
+        private WaveOutEvent? waveOut;
+        private SignalGenerator? signal;
+
+
+        private void InitSound()
+        {
+            signal = new SignalGenerator
+            {
+                Type = SignalGeneratorType.Triangle,
+                Frequency = MinFreq,
+                Gain = 0.0
+            };
+
+            waveOut = new WaveOutEvent();
+            waveOut.Init(signal);
+            waveOut.Play();
+        }
+
+        private void PlayValueTone(int value, int min, int max)
+        {
+            if (signal == null || max == min)
+                return;
+
+            double normalized = (double)(value - min) / (max - min);
+            signal.Frequency = MinFreq + normalized * (MaxFreq - MinFreq);
+            signal.Gain = Volume;
+        }
+
+        private void Mute()
+        {
+            if (signal != null)
+            {
+                signal.Gain = 0.0;
+            }
+        }
+       
+
+        private CancellationTokenSource cts;
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {   waveOut.Stop();
+            waveOut.Dispose();
+            
+            Mute();
+            base.OnFormClosing(e);
+        }
         private void InsertionSort_Load(object sender, EventArgs e)
         {
 
         }
-        private CancellationTokenSource cts;
-
-
 
         private void generatedArray()
         {
@@ -66,28 +116,35 @@ namespace visualiserofsortings
 
         private async Task insertionSort(int[] arr, CancellationToken token)
         {
-            for (int i = 1; i < arr.Length; i++)
+
+            int minValue = arr.Min();
+            int maxValue = arr.Max();
+            for (int i = 0; i < arr.Length; i++)
             {                 
                 token.ThrowIfCancellationRequested();
                 int key = arr[i];
+                colorI = i;
+                PlayValueTone(arr[i], minValue, maxValue);
                 for (int j = i - 1; j >= 0 && arr[j] > key;)
                 {
+                    PlayValueTone(arr[j], minValue, maxValue);
                     arr[j + 1] = arr[j];
                     j--;
                     arr[j + 1] = key;
-                    colorI = i;
+                   
                     colorJ = j; 
-
-                }await Task.Delay(1);
+                }
+                await Task.Delay(1);
                 panel1.Invalidate();
-
             }
+            Mute();
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
             using var brush = new SolidBrush(Color.FromArgb(180, 190, 254));
             using var redBrush = new SolidBrush(Color.FromArgb(243, 139, 168));
+            using var yellowBrush = new SolidBrush(Color.FromArgb(255, 204, 153));
             int width = panel1.Width / numbers.Length;
             int drawCollumns;
             if (width > 2)
@@ -102,10 +159,15 @@ namespace visualiserofsortings
             {
 
                 Brush currentBrush = brush;
-                if (i == colorI || i == colorJ)
+                if (i == colorI )
                 {
                     currentBrush = redBrush;
                 }
+                if (i == colorJ)
+                {
+                    currentBrush = yellowBrush;
+                }
+
                 int collumnHeight = numbers[i];
                 float x = i * width;
                 int y = panel1.Height - collumnHeight;
